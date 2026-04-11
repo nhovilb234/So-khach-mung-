@@ -1,115 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sổ Khách Mừng</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
 
-💍 Sổ Khách Mừng
-Quản lý danh sách theo trang
-⚙️ Cài đặt ➕ Thêm 📷 Scan 📋 Danh sách 📤 Xuất 📊 Thống kê
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; background-color: #f4f4f4; }
+        .container { background: white; padding: 20px; border-radius: 10px; shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h1 { color: #d32f2f; text-align: center; font-size: 24px; }
+        .menu-icons { display: flex; justify-content: space-around; background: #eee; padding: 10px; border-radius: 5px; margin-bottom: 20px; }
+        .section { border-bottom: 1px solid #ddd; padding: 10px 0; }
+        label { font-weight: bold; display: block; margin-top: 10px; }
+        input { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .checkbox-group { margin-top: 10px; }
+    </style>
+</head>
+<body>
 
+<div class="container">
+    <h1>📓 Sổ Khách Mừng</h1>
+    <p style="text-align:center;">Quản lý danh sách theo trang</p>
 
-💍 Thông tin sự kiện
-Loại sự kiện 💍 Đám Cưới 🕯️ Đám Ma
+    <div class="menu-icons">
+        <span>⚙️ Cài đặt</span>
+        <span>➕ Thêm</span>
+        <span>📷 Scan</span>
+        <span>📋 Danh sách</span>
+        <span>📤 Xuất</span>
+        <span>📊 Thống kê</span>
+    </div>
 
-Tên cô dâu
-Tên chú rể
-Ngày cưới
+    <div class="section">
+        <h3>💍 Thông tin sự kiện</h3>
+        <p>Loại sự kiện: 💍 Đám Cưới | 🕯️ Đám Ma</p>
+        
+        <label>Tên cô dâu</label>
+        <input type="text" placeholder="Nhập tên cô dâu...">
+        
+        <label>Tên chú rể</label>
+        <input type="text" placeholder="Nhập tên chú rể...">
+        
+        <label>Ngày cưới</label>
+        <input type="date">
+        
+        <div class="checkbox-group">
+            <input type="checkbox" id="save" style="width: auto;"> <label style="display:inline;" for="save">✅ Lưu cài đặt</label>
+        </div>
+    </div>
 
-Tên người mất
-Ngày mất
-✅ Lưu cài đặt
+    <div class="section">
+        <h3>📄 Cài đặt trang</h3>
+        <label>Số khách / trang</label>
+        <input type="number" value="20">
+        <div class="checkbox-group">
+            <input type="checkbox" id="apply" style="width: auto;"> <label style="display:inline;" for="apply">✅ Áp dụng</label>
+        </div>
+    </div>
+</div>
 
-📄 Cài đặt trang
-Số khách / trang: khách
-✅ Áp dụng
-
-
-👤 Thêm khách mừng
-📄 Trang: Trang 1  |  Còn chỗ: —
-Họ và tên *
-Địa chỉ
-Tiền mừng (đồng) *
-Ghi chú
-➕ Thêm khách
-
-
-📤 Xuất & Chia sẻ
-
-📄
-
-Xuất PDF toàn bộ danh sách
-Tất cả trang · Có tổng từng trang · Tổng cộng cuối
-
-📃
-
-Xuất PDF trang đang xem
-Chỉ xuất trang hiện tại trong danh sách
-
-🔒
-
-Xuất PDF trang đã chốt
-Chỉ những trang đã chốt xong
-
-📱 Cách chia sẻ qua Zalo / Messenger / Gmail
-
-
-1
-Nhấn một trong các nút xuất PDF bên trên → file PDF tự tải về điện thoại
-
-2
-Mở Zalo / Messenger / Gmail → chọn người nhận
-
-3
-Nhấn biểu tượng 📎 đính kèm file → chọn file PDF vừa tải (thường ở thư mục Download)
-
-4
-Gửi đi! Người nhận có thể mở xem ngay trên điện thoại
-
-💬 Chia sẻ nhanh dạng text
-Copy danh sách dạng text → paste thẳng vào Zalo/Messenger mà không cần file
-📋 Copy danh sách text
-✅ Đã copy! Paste vào Zalo/Messenger để chia sẻ
-
-
-📷 Chụp ảnh sổ tay
-Chụp ảnh danh sách viết tay → AI tự đọc và điền vào app. Hỗ trợ chữ viết tay, bảng kẻ, danh sách thông thường.
-
-
-📷
-Mở Camera
-Chụp trực tiếp
-
-🖼️
-Thư viện ảnh
-Chọn ảnh có sẵn
-Nếu camera không mở được → dùng Thư viện ảnh
-
-✕ Xóa
-🔍 Phân tích ảnh bằng AI
-
-
-✅ AI đã đọc được
-Kiểm tra lại thông tin rồi nhấn Thêm vào danh sách
-🔄 Scan lại ✅ Thêm vào danh sách
-
-💡 Mẹo chụp ảnh đẹp
-
-📸 Chụp thẳng góc, không nghiêng
-💡 Đủ ánh sáng, tránh bóng tối
-🔍 Chữ rõ nét, không bị mờ
-📋 Mỗi lần chụp 1 trang sổ
-✍️ Hỗ trợ cả chữ in và chữ viết tay
-
-
-✏️ Chỉnh sửa khách
-Họ và tên *
-Địa chỉ
-Số tiền (đồng) *
-Ghi chú
-✕ Hủy 💾 Lưu thay đổi
-
-
-🗑️ Xác nhận xóa
-Bạn muốn xóa khách:
-
-⚠️ Sau khi xóa không thể khôi phục.
-Bạn có thể vào tab Thêm để tạo lại.
-✕ Hủy 🗑️ Xóa
-
-Đang tạo PDF...
+</body>
+</html>
